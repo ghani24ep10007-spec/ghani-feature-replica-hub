@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Ghani Feature Replica &amp; Multi-Device Studio (24EP10007)</title>
+  <style>
+    :root {
+      --bg: #0b1120; --panel: #111827; --card: #1e293b; --border: #334155;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --accent2: #818cf8;
+      --ok: #22c55e; --warn: #f59e0b; --danger: #ef4444;
+    }
+    html[data-theme="light"] {
+      --bg: #f1f5f9; --panel: #ffffff; --card: #f8fafc; --border: #cbd5e1;
+      --text: #0f172a; --muted: #475569; --accent: #0284c7; --accent2: #4f46e5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column;
+    }
+    header {
+      background: var(--panel); border-bottom: 1px solid var(--border);
+      padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px;
+      align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 30;
+    }
+    .brand h1 { margin: 0; font-size: 16px; color: var(--accent); }
+    .brand p { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn, .btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 11px; font-size: 12px; cursor: pointer; min-height: 36px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .tab-btn.active, .btn.active, .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .section { display: none; padding: 16px; flex: 1; max-width: 1600px; width: 100%; margin: 0 auto; }
+    .section.active { display: block; }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 340px 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kanban-grid { display: grid; grid-template-columns: repeat(4, minmax(230px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+    input, select {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 12px;
+    }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .badge {
+      display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg); font-weight: 600;
+    }
+    .b-ok { color: var(--ok); border-color: #166534; }
+    .b-priv { color: var(--accent2); border-color: #4338ca; }
+    .b-warn { color: var(--warn); border-color: #854d0e; }
+    .b-err { color: var(--danger); border-color: #991b1b; }
+    .kpi strong { font-size: 22px; color: var(--accent); display: block; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+    .app-list { display: flex; flex-direction: column; gap: 6px; max-height: 68vh; overflow-y: auto; margin-top: 10px; }
+    .app-row {
+      text-align: left; width: 100%; background: var(--card); border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px; padding: 9px 10px; cursor: pointer;
+    }
+    .app-row:hover { border-color: var(--accent); }
+    .stage {
+      background: #020617; border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .split-wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; width: 100%; }
+    .bezel {
+      background: #000; border: 6px solid #334155; border-radius: 16px; overflow: hidden;
+      transition: width 0.2s ease, height 0.2s ease; max-width: 100%;
+    }
+    iframe { width: 100%; height: 100%; border: 0; background: #fff; display: block; }
+    pre {
+      margin: 0; padding: 10px; border-radius: 8px; background: #020617; color: #e2e8f0;
+      font-size: 11px; overflow-x: auto; border: 1px solid var(--border);
+    }
+    .preview-box {
+      padding: 14px; border-radius: 8px; border: 1px dashed var(--border); background: var(--bg);
+    }
+    .bar-track { width: 100%; height: 8px; border-radius: 999px; background: var(--bg); overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0c4a6e 100%);
+      color: #f8fafc; border-radius: 14px; padding: 24px; margin-bottom: 14px; border: 1px solid var(--border);
+    }
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .section { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Ghani Feature Replica &amp; Multi-Device Studio</h1>
+      <p>Rizqi Ghani Adinata (24EP10007) | Dual-GitHub Showcase | Build: 2026-12-14 06:38:57</p>
+    </div>
+    <nav>
+      <button class="tab-btn active" data-tab="tab-uistacks">1. UIStacks Studio</button>
+      <button class="tab-btn" data-tab="tab-github">2. GitHub Showcase</button>
+      <button class="tab-btn" data-tab="tab-heroes">3. Heroes SaaS PM</button>
+      <button class="tab-btn" data-tab="tab-portfolio">4. Portfolio &amp; Audit</button>
+      <button class="tab-btn" data-tab="tab-devices">5. Multi-Device Preview</button>
+      <button id="themeBtn" class="btn">Dark/Light</button>
+    </nav>
+  </header>
+
+  <!-- 1. REPLIKA nazmijavier/uistacks -->
+  <section id="tab-uistacks" class="section active">
+    <div class="panel" style="margin-bottom:14px;">
+      <div class="flex-between">
+        <div>
+          <strong>UIStacks Component Studio (Replika Fitur nazmijavier/uistacks)</strong>
+          <p class="muted" style="margin:4px 0 0;">Pratinjau langsung komponen UI responsif lintas perangkat + tombol Copy Code 1-klik.</p>
+        </div>
+        <select id="uiCatFilter" style="width:200px;">
+          <option value="ALL">Semua Kategori</option>
+          <option value="Card">Cards &amp; KPI</option>
+          <option value="Navigation">Navigation &amp; Toolbar</option>
+          <option value="Data">Tables &amp; Badges</option>
+          <option value="Auth">Auth &amp; Guard</option>
+        </select>
+      </div>
+    </div>
+    <div id="uiGrid" class="grid-3"></div>
+  </section>
+
+  <!-- 2. REPLIKA molaarzaqy (ALL DUAL-GITHUB REPOS SHOWCASE) -->
+  <section id="tab-github" class="section">
+    <div class="grid-4" id="ghStatsRow"></div>
+    <div class="panel" style="margin-bottom:14px;">
+      <div class="toolbar" style="margin-bottom:0;">
+        <input id="ghSearch" type="text" placeholder="Cari nama repositori, bahasa, deskripsi..." style="flex:2; min-width:200px;" />
+        <select id="ghAccFilter" style="flex:1; min-width:160px;">
+          <option value="ALL">Semua Akun GitHub</option>
+          <option value="ghani24ep10007-spec">ghani24ep10007-spec</option>
+          <option value="ghanisyifanur-analisis">ghanisyifanur-analisis</option>
+        </select>
+        <select id="ghVisFilter" style="flex:1; min-width:130px;">
+          <option value="ALL">Semua Visibilitas</option>
+          <option value="PUBLIC">PUBLIC</option>
+          <option value="PRIVATE">PRIVATE</option>
+        </select>
+        <select id="ghMkFilter" style="flex:1; min-width:170px;">
+          <option value="ALL">Semua Klaster MK</option>
+          <option value="01-Data-Science">01-Data-Science</option>
+          <option value="02-Project-Mgmt-System">02-Project-Mgmt-System</option>
+          <option value="03-Technopreneurship-II">03-Technopreneurship-II</option>
+          <option value="04-CRM-System">04-CRM-System</option>
+          <option value="05-Cyber-Security">05-Cyber-Security</option>
+          <option value="06-Web-Programming">06-Web-Programming</option>
+          <option value="07-Etika-Profesi-IT">07-Etika-Profesi-IT</option>
+        </select>
+      </div>
+    </div>
+    <div id="ghCardsGrid" class="grid-3"></div>
+  </section>
+
+  <!-- 3. REPLIKA Heroes SaaS Project Management Dashboard -->
+  <section id="tab-heroes" class="section">
+    <div class="grid-4" id="pmKpiRow"></div>
+    <div class="panel" style="margin-bottom:14px;">
+      <div class="flex-between">
+        <strong>Heroes SaaS PM Board (Sprint UNUGHA Semester 5 &amp; Ecosystem Roadmap)</strong>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <input id="pmTaskTitle" type="text" placeholder="Judul tugas sprint baru..." style="width:220px;" />
+          <select id="pmTaskPrio" style="width:120px;">
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <button id="pmAddBtn" class="btn active">+ Tambah Task</button>
+        </div>
+      </div>
+    </div>
+    <div id="kanbanBoard" class="kanban-grid"></div>
+  </section>
+
+  <!-- 4. REPLIKA widad-portofolio.netlify.app + AUDIT SMKYPE & 4 REFERENSI -->
+  <section id="tab-portfolio" class="section">
+    <div class="hero">
+      <div class="flex-between">
+        <div>
+          <span class="badge b-ok">Systems Architect &amp; Full-Stack Developer</span>
+          <h2 style="margin:8px 0 4px;">Rizqi Ghani Adinata (NIM: 24EP10007)</h2>
+          <p style="margin:0; font-size:13px; opacity:0.9;">Sistem Informasi - UNUGHA Cilacap | React, Vite, Tailwind v4, Next.js, Laravel, Supabase RLS, Vercel, Cloudflare</p>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn" href="https://github.com/ghani24ep10007-spec" target="_blank" rel="noopener">GitHub Akademik</a>
+          <a class="btn" href="https://github.com/ghanisyifanur-analisis" target="_blank" rel="noopener">GitHub Produksi</a>
+          <a class="btn" href="https://app.syifanur.my.id/" target="_blank" rel="noopener">SIM Aset Live</a>
+          <button id="printCvBtn" class="btn active">Cetak / PDF CV</button>
+        </div>
+      </div>
+    </div>
+    <div class="grid-4" id="portKpiRow"></div>
+    <div class="grid-2">
+      <div class="panel">
+        <strong>Hasil Kompresi &amp; Audit smkype-webapp</strong>
+        <div id="smkypeBox" style="margin-top:10px;"></div>
+      </div>
+      <div class="panel">
+        <strong>Hasil Probe Live 4 Link Referensi Eksternal</strong>
+        <div id="refsBox" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MULTI-DEVICE & MULTI-PLATFORM SIMULATOR (SINGLE + SPLIT MODE) -->
+  <section id="tab-devices" class="section">
+    <div class="grid-2">
+      <div class="panel">
+        <div class="flex-between" style="margin-bottom:8px;">
+          <strong>Pilih WebApp untuk Diuji</strong>
+          <span id="devCount" class="badge b-ok">0</span>
+        </div>
+        <input id="devSearch" type="text" placeholder="Cari WebApp..." />
+        <div id="devRepoList" class="app-list"></div>
+      </div>
+      <div class="panel">
+        <div class="toolbar">
+          <button class="btn active" data-w="390" data-h="844" data-lbl="iOS Mobile (390x844)">iOS 390</button>
+          <button class="btn" data-w="360" data-h="800" data-lbl="Android Mobile (360x800)">Android 360</button>
+          <button class="btn" data-w="768" data-h="1024" data-lbl="Tablet Portrait (768x1024)">Tablet 768</button>
+          <button class="btn" data-w="1024" data-h="768" data-lbl="iPad Landscape (1024x768)">iPad 1024</button>
+          <button class="btn" data-w="1366" data-h="768" data-lbl="ThinkPad Laptop (1366x768)">ThinkPad 1366</button>
+          <button class="btn" data-w="1920" data-h="1080" data-lbl="Desktop FHD (1920x1080)">Desktop 1920</button>
+          <button id="rotBtn" class="btn">Putar</button>
+          <button id="splitBtn" class="btn">Mode Split (HP+Desktop)</button>
+        </div>
+        <div class="toolbar">
+          <input id="devUrlInput" type="text" value="https://app.syifanur.my.id/" style="flex:1; min-width:220px;" />
+          <button id="devLoadBtn" class="btn">Muat</button>
+          <button id="devExtBtn" class="btn">Tab Baru</button>
+        </div>
+        <div class="stage">
+          <div class="flex-between" style="width:100%;">
+            <span id="devVpLabel" class="muted">Device Aktif: iOS Mobile (390x844)</span>
+            <span id="devTargetLabel" class="muted">Target: https://app.syifanur.my.id/</span>
+          </div>
+          <div class="split-wrap">
+            <div id="bezelPrimary" class="bezel" style="width:390px; height:844px;">
+              <iframe id="framePrimary" src="https://app.syifanur.my.id/" title="Primary Device Preview"></iframe>
+            </div>
+            <div id="bezelSecondary" class="bezel" style="width:1024px; height:640px; display:none;">
+              <iframe id="frameSecondary" src="https://app.syifanur.my.id/" title="Desktop Split Preview"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    var CATALOG = [{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"data-science-lab","NamaBersih":"data-science-lab","KlasterMK":"01-Data-Science","Visibilitas":"PUBLIC","Bahasa":"PHP","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\data-science-lab","UrlGitHub":"https://github.com/ghani24ep10007-spec/data-science-lab","LiveUrl":"https://ghani24ep10007-spec.github.io/data-science-lab/","Deskripsi":"Peta 12 proyek Junior Data Science + roadmap 6 bulan — website portofolio Rizqi Ghani Adinata"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"ds-kaggle","NamaBersih":"ds-kaggle","KlasterMK":"01-Data-Science","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\ds-kaggle","UrlGitHub":"https://github.com/ghani24ep10007-spec/ds-kaggle","LiveUrl":"https://ghani24ep10007-spec.github.io/ds-kaggle/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"riset-sinta","NamaBersih":"riset-sinta","KlasterMK":"01-Data-Science","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\riset-sinta","UrlGitHub":"https://github.com/ghani24ep10007-spec/riset-sinta","LiveUrl":"https://ghani24ep10007-spec.github.io/riset-sinta/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"viz101-webapp","NamaBersih":"viz101-webapp","KlasterMK":"01-Data-Science","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\viz101-webapp","UrlGitHub":"https://github.com/ghani24ep10007-spec/viz101-webapp","LiveUrl":"https://ghani24ep10007-spec.github.io/viz101-webapp/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"https-github.com-ghani24ep10007-spec-barcode-instansi-pro","NamaBersih":"barcode-instansi-pro","KlasterMK":"02-Project-Mgmt-System","Visibilitas":"PUBLIC","Bahasa":"TypeScript","StatusLokal":"CLEAN","AnomaliURL":"YA_RENAME","PathLokal":"E:\\Server\\Projects\\barcode-instansi-pro","UrlGitHub":"https://github.com/ghani24ep10007-spec/https-github.com-ghani24ep10007-spec-barcode-instansi-pro","LiveUrl":"https://ghani24ep10007-spec.github.io/https-github.com-ghani24ep10007-spec-barcode-instansi-pro/","Deskripsi":"barcode "},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"buku-pms","NamaBersih":"buku-pms","KlasterMK":"02-Project-Mgmt-System","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\buku-pms","UrlGitHub":"https://github.com/ghani24ep10007-spec/buku-pms","LiveUrl":"https://ghani24ep10007-spec.github.io/buku-pms/","Deskripsi":"Ecosystem WebApp: buku-pms"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"heroes-saas-pm-dashboard","NamaBersih":"heroes-saas-pm-dashboard","KlasterMK":"02-Project-Mgmt-System","Visibilitas":"PUBLIC","Bahasa":"WebApp","StatusLokal":"DIRTY","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\heroes-saas-pm-dashboard","UrlGitHub":"https://github.com/ghani24ep10007-spec","LiveUrl":"https://ghani24ep10007-spec.github.io/heroes-saas-pm-dashboard/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"msft-exec-pmbok-hub","NamaBersih":"msft-exec-pmbok-hub","KlasterMK":"02-Project-Mgmt-System","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\msft-exec-pmbok-hub","UrlGitHub":"https://github.com/ghani24ep10007-spec/msft-exec-pmbok-hub","LiveUrl":"https://ghani24ep10007-spec.github.io/msft-exec-pmbok-hub/","Deskripsi":"msft-exec-pmbok-hub (Tri-Cloud: Vercel + Cloudflare Pages + Supabase)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"siakad-online","NamaBersih":"siakad-online","KlasterMK":"02-Project-Mgmt-System","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\siakad-online","UrlGitHub":"https://github.com/ghani24ep10007-spec/siakad-online","LiveUrl":"https://ghani24ep10007-spec.github.io/siakad-online/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"siakad-pro-lengkap","NamaBersih":"siakad-pro-lengkap","KlasterMK":"02-Project-Mgmt-System","Visibilitas":"PUBLIC","Bahasa":"PHP","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\siakad-pro-lengkap","UrlGitHub":"https://github.com/ghani24ep10007-spec/siakad-pro-lengkap","LiveUrl":"https://ghani24ep10007-spec.github.io/siakad-pro-lengkap/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"siakad-unugha-clone","NamaBersih":"siakad-unugha-clone","KlasterMK":"02-Project-Mgmt-System","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\siakad-unugha-clone","UrlGitHub":"https://github.com/ghani24ep10007-spec/siakad-unugha-clone","LiveUrl":"https://ghani24ep10007-spec.github.io/siakad-unugha-clone/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"sim-aset-unugha","NamaBersih":"sim-aset-unugha","KlasterMK":"02-Project-Mgmt-System","Visibilitas":"PUBLIC","Bahasa":"JavaScript","StatusLokal":"DIRTY","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\sim-aset-unugha","UrlGitHub":"https://github.com/ghani24ep10007-spec/sim-aset-unugha","LiveUrl":"https://app.syifanur.my.id/","Deskripsi":"SIM-ASET UNUGHA \u0026 WebCraft (Tri-Cloud: Vercel + Cloudflare Pages + Supabase)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"catat-keuangan","NamaBersih":"catat-keuangan","KlasterMK":"03-Technopreneurship-II","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\catat-keuangan","UrlGitHub":"https://github.com/ghani24ep10007-spec/catat-keuangan","LiveUrl":"https://ghani24ep10007-spec.github.io/catat-keuangan/","Deskripsi":"Ecosystem WebApp: catat-keuangan"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"invoice-pro","NamaBersih":"invoice-pro","KlasterMK":"03-Technopreneurship-II","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\invoice-pro","UrlGitHub":"https://github.com/ghani24ep10007-spec/invoice-pro","LiveUrl":"https://ghani24ep10007-spec.github.io/invoice-pro/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"kasir-umkm","NamaBersih":"kasir-umkm","KlasterMK":"03-Technopreneurship-II","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\kasir-umkm","UrlGitHub":"https://github.com/ghani24ep10007-spec/kasir-umkm","LiveUrl":"https://ghani24ep10007-spec.github.io/kasir-umkm/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"promo-industri","NamaBersih":"promo-industri","KlasterMK":"03-Technopreneurship-II","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\promo-industri","UrlGitHub":"https://github.com/ghani24ep10007-spec/promo-industri","LiveUrl":"https://ghani24ep10007-spec.github.io/promo-industri/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"TokoBaju-Ghani","NamaBersih":"TokoBaju-Ghani","KlasterMK":"03-Technopreneurship-II","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\TokoBaju-Ghani","UrlGitHub":"https://github.com/ghani24ep10007-spec/TokoBaju-Ghani","LiveUrl":"https://ghani24ep10007-spec.github.io/TokoBaju-Ghani/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"corp-intel-hub","NamaBersih":"corp-intel-hub","KlasterMK":"04-CRM-System","Visibilitas":"PUBLIC","Bahasa":"JavaScript","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\corp-intel-hub","UrlGitHub":"https://github.com/ghani24ep10007-spec/corp-intel-hub","LiveUrl":"https://ghani24ep10007-spec.github.io/corp-intel-hub/","Deskripsi":"corp-intel-hub (Tri-Cloud: Vercel + Cloudflare Pages + Supabase)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"faqih-gateway-hub","NamaBersih":"faqih-gateway-hub","KlasterMK":"04-CRM-System","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\faqih-gateway-hub","UrlGitHub":"https://github.com/ghani24ep10007-spec/faqih-gateway-hub","LiveUrl":"https://ghani24ep10007-spec.github.io/faqih-gateway-hub/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"ghani-enterprise-hub","NamaBersih":"ghani-enterprise-hub","KlasterMK":"04-CRM-System","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\ghani-enterprise-hub","UrlGitHub":"https://github.com/ghani24ep10007-spec/ghani-enterprise-hub","LiveUrl":"https://ghani24ep10007-spec.github.io/ghani-enterprise-hub/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"ghani-feature-replica-hub","NamaBersih":"ghani-feature-replica-hub","KlasterMK":"04-CRM-System","Visibilitas":"PUBLIC","Bahasa":"WebApp","StatusLokal":"CLOUD_ONLY","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\ghani-feature-replica-hub","UrlGitHub":"https://github.com/ghani24ep10007-spec","LiveUrl":"https://ghani24ep10007-spec.github.io/ghani-feature-replica-hub/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"hub-link","NamaBersih":"hub-link","KlasterMK":"04-CRM-System","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\hub-link","UrlGitHub":"https://github.com/ghani24ep10007-spec/hub-link","LiveUrl":"https://ghani24ep10007-spec.github.io/hub-link/","Deskripsi":"Master Bio-Link Hub — Ekosistem Rizqi Ghani (Tri-Cloud: Vercel + Cloudflare Pages + Supabase)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"prompt-engineer-hub","NamaBersih":"prompt-engineer-hub","KlasterMK":"04-CRM-System","Visibilitas":"PUBLIC","Bahasa":"JavaScript","StatusLokal":"DIRTY","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\prompt-engineer-hub","UrlGitHub":"https://github.com/ghani24ep10007-spec/prompt-engineer-hub","LiveUrl":"https://ghani24ep10007-spec.github.io/prompt-engineer-hub/","Deskripsi":"prompt-engineer-hub (Tri-Cloud: Vercel + Cloudflare Pages + Supabase)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"ruangapi-client","NamaBersih":"ruangapi-client","KlasterMK":"04-CRM-System","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\ruangapi-client","UrlGitHub":"https://github.com/ghani24ep10007-spec/ruangapi-client","LiveUrl":"https://ghani24ep10007-spec.github.io/ruangapi-client/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"wa-ai-super-hub","NamaBersih":"wa-ai-super-hub","KlasterMK":"04-CRM-System","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\wa-ai-super-hub","UrlGitHub":"https://github.com/ghani24ep10007-spec/wa-ai-super-hub","LiveUrl":"https://ghani24ep10007-spec.github.io/wa-ai-super-hub/","Deskripsi":"wa-ai-super-hub (Tri-Cloud: Vercel + Cloudflare Pages + Supabase)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"cyberlab","NamaBersih":"cyberlab","KlasterMK":"05-Cyber-Security","Visibilitas":"PUBLIC","Bahasa":"JavaScript","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\cyberlab","UrlGitHub":"https://github.com/ghani24ep10007-spec/cyberlab","LiveUrl":"https://ghani24ep10007-spec.github.io/cyberlab/","Deskripsi":"Proyek akhir MK Cyber Security: website materi + lab XSS/SQLi + mini-SIEM real-time (Node.js, hemat RAM)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"cyber-telemetry-lab","NamaBersih":"cyber-telemetry-lab","KlasterMK":"05-Cyber-Security","Visibilitas":"PUBLIC","Bahasa":"JavaScript","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\cyber-telemetry-lab","UrlGitHub":"https://github.com/ghani24ep10007-spec/cyber-telemetry-lab","LiveUrl":"https://ghani24ep10007-spec.github.io/cyber-telemetry-lab/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"notebook-history-auditor","NamaBersih":"notebook-history-auditor","KlasterMK":"05-Cyber-Security","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\notebook-history-auditor","UrlGitHub":"https://github.com/ghani24ep10007-spec/notebook-history-auditor","LiveUrl":"https://ghani24ep10007-spec.github.io/notebook-history-auditor/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"wifi-guard","NamaBersih":"wifi-guard","KlasterMK":"05-Cyber-Security","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\wifi-guard","UrlGitHub":"https://github.com/ghani24ep10007-spec/wifi-guard","LiveUrl":"https://ghani24ep10007-spec.github.io/wifi-guard/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"wifi-netralizer-webapp","NamaBersih":"wifi-netralizer-webapp","KlasterMK":"05-Cyber-Security","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\wifi-netralizer-webapp","UrlGitHub":"https://github.com/ghani24ep10007-spec/wifi-netralizer-webapp","LiveUrl":"https://ghani24ep10007-spec.github.io/wifi-netralizer-webapp/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"absen-ghani","NamaBersih":"absen-ghani","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"Web/Docs","StatusLokal":"DIRTY","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\absen-ghani","UrlGitHub":"https://github.com/ghani24ep10007-spec/absen-ghani","LiveUrl":"https://ghani24ep10007-spec.github.io/absen-ghani/","Deskripsi":"Ecosystem WebApp: absen-ghani"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"Ai-chatbot","NamaBersih":"Ai-chatbot","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"Python","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\Ai-chatbot","UrlGitHub":"https://github.com/ghani24ep10007-spec/Ai-chatbot","LiveUrl":"https://ghani24ep10007-spec.github.io/Ai-chatbot/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"atlas-digital-world","NamaBersih":"atlas-digital-world","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"JavaScript","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\atlas-digital-world","UrlGitHub":"https://github.com/ghani24ep10007-spec/atlas-digital-world","LiveUrl":"https://ghani24ep10007-spec.github.io/atlas-digital-world/","Deskripsi":"Dashboard data digital dunia dari World Bank Open Data (snapshot 2000-2023)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"auto-portfolio-generator","NamaBersih":"auto-portfolio-generator","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"Web/Docs","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\auto-portfolio-generator","UrlGitHub":"https://github.com/ghani24ep10007-spec/auto-portfolio-generator","LiveUrl":"https://ghani24ep10007-spec.github.io/auto-portfolio-generator/","Deskripsi":"Automated portfolio website generator with full CI/CD pipeline - instantly deploy to GitHub Pages"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"Containerized-BI-Telemetry-System","NamaBersih":"Containerized-BI-Telemetry-System","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\Containerized-BI-Telemetry-System","UrlGitHub":"https://github.com/ghani24ep10007-spec/Containerized-BI-Telemetry-System","LiveUrl":"https://ghani24ep10007-spec.github.io/Containerized-BI-Telemetry-System/","Deskripsi":"Containerized BI \u0026 Telemetry System"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"corp-data-processor","NamaBersih":"corp-data-processor","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\corp-data-processor","UrlGitHub":"https://github.com/ghani24ep10007-spec/corp-data-processor","LiveUrl":"https://ghani24ep10007-spec.github.io/corp-data-processor/","Deskripsi":"corp-data-processor (Tri-Cloud: Vercel + Cloudflare Pages + Supabase)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"cv-Ghani","NamaBersih":"cv-Ghani","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\cv-Ghani","UrlGitHub":"https://github.com/ghani24ep10007-spec/cv-Ghani","LiveUrl":"https://ghani24ep10007-spec.github.io/cv-Ghani/","Deskripsi":"projek"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"cv-online-unugha","NamaBersih":"cv-online-unugha","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\cv-online-unugha","UrlGitHub":"https://github.com/ghani24ep10007-spec/cv-online-unugha","LiveUrl":"https://ghani24ep10007-spec.github.io/cv-online-unugha/","Deskripsi":"CV Online mahasiswa Sistem Informasi UNUGHA Cilacap - HTML5 semantik + CSS mobile-first, deploy Cloudflare Pages"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"demo-baru","NamaBersih":"demo-baru","KlasterMK":"06-Web-Programming","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\demo-baru","UrlGitHub":"https://github.com/ghani24ep10007-spec/demo-baru","LiveUrl":"https://ghani24ep10007-spec.github.io/demo-baru/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"devops-final-project","NamaBersih":"devops-final-project","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"Web/Docs","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\devops-final-project","UrlGitHub":"https://github.com/ghani24ep10007-spec/devops-final-project","LiveUrl":"https://ghani24ep10007-spec.github.io/devops-final-project/","Deskripsi":"devops-final-project"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"dev-tools","NamaBersih":"dev-tools","KlasterMK":"06-Web-Programming","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\dev-tools","UrlGitHub":"https://github.com/ghani24ep10007-spec/dev-tools","LiveUrl":"https://ghani24ep10007-spec.github.io/dev-tools/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"FOLIO-ai-Studio","NamaBersih":"FOLIO-ai-Studio","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"TypeScript","StatusLokal":"CLOUD_ONLY","AnomaliURL":"NORMAL","PathLokal":"-","UrlGitHub":"https://github.com/ghani24ep10007-spec/FOLIO-ai-Studio","LiveUrl":"https://ghani24ep10007-spec.github.io/FOLIO-ai-Studio/","Deskripsi":"Folio build by ai studio"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"Folio-Branch","NamaBersih":"Folio-Branch","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"TypeScript","StatusLokal":"CLOUD_ONLY","AnomaliURL":"NORMAL","PathLokal":"-","UrlGitHub":"https://github.com/ghani24ep10007-spec/Folio-Branch","LiveUrl":"https://ghani24ep10007-spec.github.io/Folio-Branch/","Deskripsi":"preperinng"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"ghani24ep10007-spec","NamaBersih":"ghani24ep10007-spec","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"Web/Docs","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\ghani24ep10007-spec","UrlGitHub":"https://github.com/ghani24ep10007-spec/ghani24ep10007-spec","LiveUrl":"https://ghani24ep10007-spec.github.io/ghani24ep10007-spec/","Deskripsi":"Dynamic Ecosystem Profile Dashboard — Rizqi Ghani Adinata"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"ghani-ai-project","NamaBersih":"ghani-ai-project","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\ghani-ai-project","UrlGitHub":"https://github.com/ghani24ep10007-spec/ghani-ai-project","LiveUrl":"https://ghani24ep10007-spec.github.io/ghani-ai-project/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"ghani-portal-dinamis","NamaBersih":"ghani-portal-dinamis","KlasterMK":"06-Web-Programming","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\ghani-portal-dinamis","UrlGitHub":"https://github.com/ghani24ep10007-spec/ghani-portal-dinamis","LiveUrl":"https://ghani24ep10007-spec.github.io/ghani-portal-dinamis/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"global-intel-webapp","NamaBersih":"global-intel-webapp","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\global-intel-webapp","UrlGitHub":"https://github.com/ghani24ep10007-spec/global-intel-webapp","LiveUrl":"https://ghani24ep10007-spec.github.io/global-intel-webapp/","Deskripsi":"global-intel-webapp (Tri-Cloud: Vercel + Cloudflare Pages + Supabase)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"gonet-jaya-abadi","NamaBersih":"gonet-jaya-abadi","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"JavaScript","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\gonet-jaya-abadi","UrlGitHub":"https://github.com/ghani24ep10007-spec/gonet-jaya-abadi","LiveUrl":"https://ghani24ep10007-spec.github.io/gonet-jaya-abadi/","Deskripsi":"Situs layanan GONET JAYA ABADI + dashboard analitik (React + Vite) untuk tugas Mata Kuliah Data Science. Konten sintetis/akademik."},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"landingpage-ghani","NamaBersih":"landingpage-ghani","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"TypeScript","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\landingpage-ghani","UrlGitHub":"https://github.com/ghani24ep10007-spec/landingpage-ghani","LiveUrl":"https://ghani24ep10007-spec.github.io/landingpage-ghani/","Deskripsi":"projek web-programing "},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"portofolio","NamaBersih":"portofolio","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\portofolio","UrlGitHub":"https://github.com/ghani24ep10007-spec/portofolio","LiveUrl":"https://ghani24ep10007-spec.github.io/portofolio/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"portofolio-struktur-data","NamaBersih":"portofolio-struktur-data","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\portofolio-struktur-data","UrlGitHub":"https://github.com/ghani24ep10007-spec/portofolio-struktur-data","LiveUrl":"https://ghani24ep10007-spec.github.io/portofolio-struktur-data/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"rizqighaniadinata.my.id","NamaBersih":"rizqighaniadinata.my.id","KlasterMK":"06-Web-Programming","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\rizqighaniadinata.my.id","UrlGitHub":"https://github.com/ghani24ep10007-spec/rizqighaniadinata.my.id","LiveUrl":"https://rizqighaniadinata.my.id/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"ruang-tenang-arsip","NamaBersih":"ruang-tenang-arsip","KlasterMK":"06-Web-Programming","Visibilitas":"PRIVATE","Bahasa":"JavaScript","StatusLokal":"DIRTY","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\ruang-tenang-arsip","UrlGitHub":"https://github.com/ghani24ep10007-spec/ruang-tenang-arsip","LiveUrl":"https://ghani24ep10007-spec.github.io/ruang-tenang-arsip/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"SIM-SI","NamaBersih":"SIM-SI","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"TypeScript","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\SIM-SI","UrlGitHub":"https://github.com/ghani24ep10007-spec/SIM-SI","LiveUrl":"https://ghani24ep10007-spec.github.io/SIM-SI/","Deskripsi":"SI(sistem Informasi)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"sistem-informasi-lab","NamaBersih":"sistem-informasi-lab","KlasterMK":"06-Web-Programming","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\sistem-informasi-lab","UrlGitHub":"https://github.com/ghani24ep10007-spec/sistem-informasi-lab","LiveUrl":"https://ghani24ep10007-spec.github.io/sistem-informasi-lab/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"smkype-webapp","NamaBersih":"smkype-webapp","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"DIRTY","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\smkype-webapp","UrlGitHub":"https://github.com/ghani24ep10007-spec/smkype-webapp","LiveUrl":"https://ghani24ep10007-spec.github.io/smkype-webapp/","Deskripsi":"Portal SMK YPE Sampang — 6 Jurusan \u0026 SPMB 2FA (Tri-Cloud: Vercel + Cloudflare Pages + Supabase)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"UAS-DataScience-Toolkit","NamaBersih":"UAS-DataScience-Toolkit","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"Python","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\UAS-DataScience-Toolkit","UrlGitHub":"https://github.com/ghani24ep10007-spec/UAS-DataScience-Toolkit","LiveUrl":"https://ghani24ep10007-spec.github.io/UAS-DataScience-Toolkit/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"untuk-syifa","NamaBersih":"untuk-syifa","KlasterMK":"06-Web-Programming","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\untuk-syifa","UrlGitHub":"https://github.com/ghani24ep10007-spec/untuk-syifa","LiveUrl":"https://ghani24ep10007-spec.github.io/untuk-syifa/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"web-hmps","NamaBersih":"web-hmps","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\web-hmps","UrlGitHub":"https://github.com/ghani24ep10007-spec/web-hmps","LiveUrl":"https://ghani24ep10007-spec.github.io/web-hmps/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"web-pertama","NamaBersih":"web-pertama","KlasterMK":"06-Web-Programming","Visibilitas":"PRIVATE","Bahasa":"WebApp","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\web-pertama","UrlGitHub":"https://github.com/ghani24ep10007-spec/web-pertama","LiveUrl":"https://ghani24ep10007-spec.github.io/web-pertama/","Deskripsi":"Repositori lokal/privat terintegrasi dari E:\\Server\\Projects"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"ghani-super-suite","NamaBersih":"ghani-super-suite","KlasterMK":"07-Etika-Profesi-IT","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"DIRTY","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\ghani-super-suite","UrlGitHub":"https://github.com/ghani24ep10007-spec/ghani-super-suite","LiveUrl":"https://ghani24ep10007-spec.github.io/ghani-super-suite/","Deskripsi":"Ghani Super-Suite — Dynamic Cloud Hub (Vercel + Cloudflare + Supabase + AI Studio)"},{"AkunGitHub":"ghani24ep10007-spec","NamaRepoGitHub":"Roadmap","NamaBersih":"Roadmap","KlasterMK":"07-Etika-Profesi-IT","Visibilitas":"PUBLIC","Bahasa":"TypeScript","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\Roadmap","UrlGitHub":"https://github.com/ghani24ep10007-spec/Roadmap","LiveUrl":"https://ghani24ep10007-spec.github.io/Roadmap/","Deskripsi":"Roadmapping"},{"AkunGitHub":"ghanisyifanur-analisis","NamaRepoGitHub":"buat-landing-page-for-data-science","NamaBersih":"buat-landing-page-for-data-science","KlasterMK":"01-Data-Science","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLOUD_ONLY","AnomaliURL":"NORMAL","PathLokal":"-","UrlGitHub":"https://github.com/ghanisyifanur-analisis/buat-landing-page-for-data-science","LiveUrl":"https://ghanisyifanur-analisis.github.io/buat-landing-page-for-data-science/","Deskripsi":"buat landing page for data Science"},{"AkunGitHub":"ghanisyifanur-analisis","NamaRepoGitHub":"data-science-lab","NamaBersih":"data-science-lab","KlasterMK":"01-Data-Science","Visibilitas":"PUBLIC","Bahasa":"PHP","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\data-science-lab","UrlGitHub":"https://github.com/ghanisyifanur-analisis/data-science-lab","LiveUrl":"https://ghanisyifanur-analisis.github.io/data-science-lab/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghanisyifanur-analisis","NamaRepoGitHub":"ghanisyifanur-analisis","NamaBersih":"ghanisyifanur-analisis","KlasterMK":"03-Technopreneurship-II","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLOUD_ONLY","AnomaliURL":"NORMAL","PathLokal":"-","UrlGitHub":"https://github.com/ghanisyifanur-analisis/ghanisyifanur-analisis","LiveUrl":"https://ghanisyifanur-analisis.github.io/ghanisyifanur-analisis/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghanisyifanur-analisis","NamaRepoGitHub":"cyberlab","NamaBersih":"cyberlab","KlasterMK":"05-Cyber-Security","Visibilitas":"PUBLIC","Bahasa":"JavaScript","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\cyberlab","UrlGitHub":"https://github.com/ghanisyifanur-analisis/cyberlab","LiveUrl":"https://ghanisyifanur-analisis.github.io/cyberlab/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghanisyifanur-analisis","NamaRepoGitHub":"cyber-telemetry-lab","NamaBersih":"cyber-telemetry-lab","KlasterMK":"05-Cyber-Security","Visibilitas":"PUBLIC","Bahasa":"JavaScript","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\cyber-telemetry-lab","UrlGitHub":"https://github.com/ghanisyifanur-analisis/cyber-telemetry-lab","LiveUrl":"https://ghanisyifanur-analisis.github.io/cyber-telemetry-lab/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghanisyifanur-analisis","NamaRepoGitHub":"Ai-chatbot","NamaBersih":"Ai-chatbot","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"Python","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\Ai-chatbot","UrlGitHub":"https://github.com/ghanisyifanur-analisis/Ai-chatbot","LiveUrl":"https://ghanisyifanur-analisis.github.io/Ai-chatbot/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghanisyifanur-analisis","NamaRepoGitHub":"atlas-digital-world","NamaBersih":"atlas-digital-world","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"JavaScript","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\atlas-digital-world","UrlGitHub":"https://github.com/ghanisyifanur-analisis/atlas-digital-world","LiveUrl":"https://ghanisyifanur-analisis.github.io/atlas-digital-world/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghanisyifanur-analisis","NamaRepoGitHub":"auto-portfolio-generator","NamaBersih":"auto-portfolio-generator","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"Web/Docs","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\auto-portfolio-generator","UrlGitHub":"https://github.com/ghanisyifanur-analisis/auto-portfolio-generator","LiveUrl":"https://ghanisyifanur-analisis.github.io/auto-portfolio-generator/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghanisyifanur-analisis","NamaRepoGitHub":"Containerized-BI-Telemetry-System","NamaBersih":"Containerized-BI-Telemetry-System","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\Containerized-BI-Telemetry-System","UrlGitHub":"https://github.com/ghanisyifanur-analisis/Containerized-BI-Telemetry-System","LiveUrl":"https://ghanisyifanur-analisis.github.io/Containerized-BI-Telemetry-System/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghanisyifanur-analisis","NamaRepoGitHub":"cv-Ghani","NamaBersih":"cv-Ghani","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\cv-Ghani","UrlGitHub":"https://github.com/ghanisyifanur-analisis/cv-Ghani","LiveUrl":"https://ghanisyifanur-analisis.github.io/cv-Ghani/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghanisyifanur-analisis","NamaRepoGitHub":"cv-online-unugha","NamaBersih":"cv-online-unugha","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\cv-online-unugha","UrlGitHub":"https://github.com/ghanisyifanur-analisis/cv-online-unugha","LiveUrl":"https://ghanisyifanur-analisis.github.io/cv-online-unugha/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghanisyifanur-analisis","NamaRepoGitHub":"devops-final-project","NamaBersih":"devops-final-project","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"Web/Docs","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\devops-final-project","UrlGitHub":"https://github.com/ghanisyifanur-analisis/devops-final-project","LiveUrl":"https://ghanisyifanur-analisis.github.io/devops-final-project/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghanisyifanur-analisis","NamaRepoGitHub":"ghani24ep10007-spec","NamaBersih":"ghani24ep10007-spec","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"HTML","StatusLokal":"CLEAN","AnomaliURL":"NORMAL","PathLokal":"E:\\Server\\Projects\\ghani24ep10007-spec","UrlGitHub":"https://github.com/ghanisyifanur-analisis/ghani24ep10007-spec","LiveUrl":"https://ghanisyifanur-analisis.github.io/ghani24ep10007-spec/","Deskripsi":"WebApp Ekosistem Rizqi Ghani Adinata (24EP10007)"},{"AkunGitHub":"ghanisyifanur-analisis","NamaRepoGitHub":"skripsi","NamaBersih":"skripsi","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"TypeScript","StatusLokal":"CLOUD_ONLY","AnomaliURL":"NORMAL","PathLokal":"-","UrlGitHub":"https://github.com/ghanisyifanur-analisis/skripsi","LiveUrl":"https://ghanisyifanur-analisis.github.io/skripsi/","Deskripsi":"take1"},{"AkunGitHub":"ghanisyifanur-analisis","NamaRepoGitHub":"Syifa-nur-Ghani","NamaBersih":"Syifa-nur-Ghani","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"TypeScript","StatusLokal":"CLOUD_ONLY","AnomaliURL":"NORMAL","PathLokal":"-","UrlGitHub":"https://github.com/ghanisyifanur-analisis/Syifa-nur-Ghani","LiveUrl":"https://ghanisyifanur-analisis.github.io/Syifa-nur-Ghani/","Deskripsi":"syifa nur ghani"},{"AkunGitHub":"ghanisyifanur-analisis","NamaRepoGitHub":"web-programming-sem5","NamaBersih":"web-programming-sem5","KlasterMK":"06-Web-Programming","Visibilitas":"PUBLIC","Bahasa":"PHP","StatusLokal":"CLOUD_ONLY","AnomaliURL":"NORMAL","PathLokal":"-","UrlGitHub":"https://github.com/ghanisyifanur-analisis/web-programming-sem5","LiveUrl":"https://ghanisyifanur-analisis.github.io/web-programming-sem5/","Deskripsi":"Proyek MK Web Programming Semester 5 - PHP MySQL Docker CI/CD"}];
+    var SMKYPE  = ([{"Exists":true,"BeforeMB":45.76,"AfterMB":45.76,"SavedMB":0,"CompressedCnt":0,"BackupPath":"TIDAK_PERLU_BACKUP","TrackedEnv":"AMAN_UNTRACKED","TopLargeFiles":[{"RelPath":"pgdata\\pg_wal\\000000010000000000000001","SizeMB":16,"Ext":""},{"RelPath":"pgdata\\base\\16384\\1255","SizeMB":0.766,"Ext":""},{"RelPath":"pgdata\\base\\5\\1255","SizeMB":0.766,"Ext":""},{"RelPath":"pgdata\\base\\1\\1255","SizeMB":0.766,"Ext":""},{"RelPath":"pgdata\\base\\4\\1255","SizeMB":0.766,"Ext":""},{"RelPath":"pgdata\\base\\4\\2838","SizeMB":0.5,"Ext":""},{"RelPath":"pgdata\\base\\1\\2838","SizeMB":0.5,"Ext":""},{"RelPath":"pgdata\\base\\5\\2838","SizeMB":0.5,"Ext":""},{"RelPath":"pgdata\\base\\16384\\2838","SizeMB":0.5,"Ext":""},{"RelPath":"pgdata\\base\\16384\\1249","SizeMB":0.453,"Ext":""},{"RelPath":"pgdata\\base\\4\\1249","SizeMB":0.445,"Ext":""},{"RelPath":"pgdata\\base\\1\\1249","SizeMB":0.445,"Ext":""},{"RelPath":"pgdata\\base\\5\\1249","SizeMB":0.445,"Ext":""},{"RelPath":"pgdata\\base\\1\\2609","SizeMB":0.352,"Ext":""},{"RelPath":"pgdata\\base\\16384\\2609","SizeMB":0.352,"Ext":""}]}])[0] || {};
+    var REFS    = [{"Key":"uistacks","Name":"UIStacks Component Library","Url":"https://github.com/nazmijavier/uistacks","HttpCode":"200","Role":"UI Component Showcase + Copy Code","Metadata":"Lang:TypeScript | Stars:107 | Desc:Animated React components for AI agents, dashboards and checkout. Free set, MIT. Tailwind CSS + Motion."},{"Key":"molaarzaqy","Name":"Molaarzaqy GitHub Showcase","Url":"https://github.com/molaarzaqy","HttpCode":"200","Role":"Developer Profile + Curated Repo Grid","Metadata":"PublicRepos:12 | Followers:7"},{"Key":"heroes","Name":"Heroes SaaS PM Dashboard","Url":"https://laluarifta.github.io/-Heroes-SaaS-Project-Management-Dashboard/","HttpCode":"200","Role":"SaaS Kanban + KPI + Sprint Tracker","Metadata":"LIVE_HTTP_200"},{"Key":"widad","Name":"Widad Modern Portfolio","Url":"https://widad-portofolio.netlify.app/","HttpCode":"200","Role":"Modern Hero Portfolio + Tech Stack + CV","Metadata":"LIVE_HTTP_200"}];
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-tab") === tabId);
+      });
+      document.querySelectorAll(".section").forEach(function(s) {
+        s.classList.toggle("active", s.id === tabId);
+      });
+    }
+    document.querySelectorAll(".tab-btn").forEach(function(b) {
+      b.addEventListener("click", function() { switchTab(b.getAttribute("data-tab")); });
+    });
+    document.getElementById("themeBtn").addEventListener("click", function() {
+      var cur = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+    });
+    document.getElementById("printCvBtn").addEventListener("click", function() { window.print(); });
+
+    // 1. UISTACKS STUDIO
+    var UI_ITEMS = [
+      {
+        title: "SIM Aset Glass KPI Card", cat: "Card",
+        preview: '<div style="padding:12px;border-radius:10px;background:#0f172a;border:1px solid #334155;color:#f8fafc;"><div style="font-size:11px;color:#38bdf8;">UGH-LAB-2026-0001</div><div style="font-weight:700;margin:4px 0;">Proyektor Epson EB-X500</div><span style="font-size:11px;color:#22c55e;">Status: AKTIF (BAIK)</span></div>',
+        code: '<div class="rounded-xl border border-slate-700 bg-slate-900 p-4 text-white">\n  <span class="text-xs text-sky-400">UGH-LAB-2026-0001</span>\n  <h3 class="text-base font-bold">Proyektor Epson EB-X500</h3>\n  <span class="text-xs text-emerald-400">Status: AKTIF (BAIK)</span>\n</div>'
+      },
+      {
+        title: "Soft-Delete RLS Guard Pill", cat: "Auth",
+        preview: '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:#1e1b4b;border:1px solid #4338ca;color:#e0e7ff;font-size:12px;"><span>Role: admin_sarpras</span><span style="color:#f59e0b;font-weight:700;">SOFT-DELETE ONLY</span></div>',
+        code: '<div class="flex items-center justify-between rounded-lg border border-indigo-700 bg-indigo-950 px-3 py-2 text-xs text-indigo-100">\n  <span>Role: admin_sarpras</span>\n  <span class="font-bold text-amber-400">SOFT-DELETE ONLY</span>\n</div>'
+      },
+      {
+        title: "Responsive Search & Export Bar", cat: "Navigation",
+        preview: '<div style="display:flex;gap:6px;"><input readonly value="Scan QR / Cari Aset..." style="flex:1;padding:6px;border-radius:6px;border:1px solid #334155;background:#020617;color:#94a3b8;font-size:12px;"/><button style="padding:6px 10px;border-radius:6px;border:0;background:#38bdf8;color:#0f172a;font-weight:700;font-size:12px;">CSV</button></div>',
+        code: '<div class="flex flex-wrap gap-2">\n  <input class="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm" placeholder="Scan QR / Cari Aset..." />\n  <button class="rounded-lg bg-sky-400 px-4 py-2 text-sm font-bold text-slate-950">Export CSV</button>\n</div>'
+      },
+      {
+        title: "Responsive Asset Status Table Row", cat: "Data",
+        preview: '<table style="width:100%;font-size:11px;border-collapse:collapse;"><tr><td style="padding:5px;border-bottom:1px solid #334155;">UGH-SI-2026-0042</td><td style="padding:5px;border-bottom:1px solid #334155;">Lab Kom 2</td><td style="padding:5px;border-bottom:1px solid #334155;color:#22c55e;">BAIK</td></tr></table>',
+        code: '<div class="overflow-x-auto"><table class="w-full text-left text-xs">\n  <tr class="border-b border-slate-700"><td class="py-2">UGH-SI-2026-0042</td><td>Lab Kom 2</td><td class="text-emerald-400">BAIK</td></tr>\n</table></div>'
+      }
+    ];
+    function renderUiStacks() {
+      var cat = document.getElementById("uiCatFilter").value;
+      var grid = document.getElementById("uiGrid");
+      grid.innerHTML = "";
+      UI_ITEMS.filter(function(x) { return cat === "ALL" || x.cat === cat; }).forEach(function(item) {
+        var el = document.createElement("div");
+        el.className = "card";
+        el.innerHTML =
+          '<div class="flex-between"><strong>' + item.title + '</strong><span class="badge b-priv">' + item.cat + '</span></div>' +
+          '<div class="preview-box">' + item.preview + '</div>' +
+          '<pre></pre>' +
+          '<button class="btn">Copy Code</button>';
+        el.querySelector("pre").textContent = item.code;
+        el.querySelector("button").addEventListener("click", function(ev) {
+          if (navigator.clipboard) { navigator.clipboard.writeText(item.code); }
+          ev.target.textContent = "Tersalin!";
+          setTimeout(function() { ev.target.textContent = "Copy Code"; }, 1200);
+        });
+        grid.appendChild(el);
+      });
+    }
+    document.getElementById("uiCatFilter").addEventListener("change", renderUiStacks);
+    renderUiStacks();
+
+    // 2. GITHUB DUAL-ACCOUNT SHOWCASE (molaarzaqy style)
+    function openInDeviceEmulator(url, name) {
+      document.getElementById("devUrlInput").value = url;
+      document.getElementById("framePrimary").src = url;
+      document.getElementById("frameSecondary").src = url;
+      document.getElementById("devTargetLabel").textContent = "Target: " + name + " (" + url + ")";
+      switchTab("tab-devices");
+    }
+    function renderGithubShowcase() {
+      var q   = document.getElementById("ghSearch").value.toLowerCase();
+      var acc = document.getElementById("ghAccFilter").value;
+      var vis = document.getElementById("ghVisFilter").value;
+      var mk  = document.getElementById("ghMkFilter").value;
+
+      var pubCnt = CATALOG.filter(function(r) { return r.Visibilitas === "PUBLIC"; }).length;
+      var priCnt = CATALOG.filter(function(r) { return r.Visibilitas === "PRIVATE"; }).length;
+      var acaCnt = CATALOG.filter(function(r) { return r.AkunGitHub === "ghani24ep10007-spec"; }).length;
+      var proCnt = CATALOG.filter(function(r) { return r.AkunGitHub === "ghanisyifanur-analisis"; }).length;
+
+      document.getElementById("ghStatsRow").innerHTML =
+        '<div class="card kpi"><strong>' + CATALOG.length + '</strong><span class="muted">Total WebApp Gabungan</span></div>' +
+        '<div class="card kpi"><strong>' + acaCnt + '</strong><span class="muted">ghani24ep10007-spec</span></div>' +
+        '<div class="card kpi"><strong>' + proCnt + '</strong><span class="muted">ghanisyifanur-analisis</span></div>' +
+        '<div class="card kpi"><strong>' + pubCnt + ' / ' + priCnt + '</strong><span class="muted">Publik / Privat</span></div>';
+
+      var filtered = CATALOG.filter(function(r) {
+        var okA = (acc === "ALL") || (r.AkunGitHub === acc);
+        var okV = (vis === "ALL") || (r.Visibilitas === vis);
+        var okM = (mk === "ALL") || (r.KlasterMK === mk);
+        var hay = ((r.NamaBersih || "") + " " + (r.Bahasa || "") + " " + (r.Deskripsi || "")).toLowerCase();
+        return okA && okV && okM && hay.indexOf(q) !== -1;
+      });
+
+      var grid = document.getElementById("ghCardsGrid");
+      grid.innerHTML = "";
+      filtered.forEach(function(r) {
+        var c = document.createElement("div");
+        c.className = "card";
+        var vCls = r.Visibilitas === "PRIVATE" ? "b-priv" : "b-ok";
+        c.innerHTML =
+          '<div class="flex-between"><strong>' + r.NamaBersih + '</strong><span class="badge ' + vCls + '">' + r.Visibilitas + '</span></div>' +
+          '<div class="muted">' + r.AkunGitHub + ' | ' + r.KlasterMK + ' | ' + r.Bahasa + '</div>' +
+          '<div style="font-size:12px;">' + (r.Deskripsi || "-") + '</div>' +
+          '<div class="flex-between" style="margin-top:auto;">' +
+            '<a class="btn" href="' + r.UrlGitHub + '" target="_blank" rel="noopener">GitHub</a>' +
+            '<button class="btn active">Preview Multi-Device</button>' +
+          '</div>';
+        c.querySelector("button").addEventListener("click", function() {
+          openInDeviceEmulator(r.LiveUrl, r.NamaBersih);
+        });
+        grid.appendChild(c);
+      });
+    }
+    ["ghSearch", "ghAccFilter", "ghVisFilter", "ghMkFilter"].forEach(function(id) {
+      document.getElementById(id).addEventListener("input", renderGithubShowcase);
+      document.getElementById(id).addEventListener("change", renderGithubShowcase);
+    });
+    renderGithubShowcase();
+
+    // 3. HEROES SAAS PM DASHBOARD
+    var PM_KEY = "ghani_heroes_saas_pm_v2";
+    var pmTasks = [
+      { id: 1, title: "Fix PS5.1 ArgumentException Line 47", col: "Done", prio: "High" },
+      { id: 2, title: "Deploy sim-aset-unugha (app.syifanur.my.id)", col: "Done", prio: "High" },
+      { id: 3, title: "Kompresi aset smkype-webapp (< 15 MB)", col: "Review", prio: "High" },
+      { id: 4, title: "Sinkron 19 repo privat via gh.exe", col: "In Progress", prio: "Medium" },
+      { id: 5, title: "Rename repo anomali barcode-instansi-pro", col: "Backlog", prio: "Medium" },
+      { id: 6, title: "Deploy ghani-feature-replica-hub ke Vercel", col: "Backlog", prio: "Low" }
+    ];
+    try {
+      var sv = localStorage.getItem(PM_KEY);
+      if (sv) { pmTasks = JSON.parse(sv); }
+    } catch (e) {}
+
+    var PM_COLS = ["Backlog", "In Progress", "Review", "Done"];
+    function savePm() { try { localStorage.setItem(PM_KEY, JSON.stringify(pmTasks)); } catch (e) {} }
+    function renderPm() {
+      var done = pmTasks.filter(function(t) { return t.col === "Done"; }).length;
+      var pct = Math.round((done / Math.max(pmTasks.length, 1)) * 100);
+      document.getElementById("pmKpiRow").innerHTML =
+        '<div class="card kpi"><strong>' + pmTasks.length + '</strong><span class="muted">Total Sprint Tasks</span></div>' +
+        '<div class="card kpi"><strong>' + done + '</strong><span class="muted">Completed Tasks</span></div>' +
+        '<div class="card kpi"><strong>' + pct + '%</strong><div class="bar-track" style="margin-top:6px;"><div class="bar-fill" style="width:' + pct + '%;"></div></div></div>' +
+        '<div class="card kpi"><strong>' + (SMKYPE.SavedMB || 0) + ' MB</strong><span class="muted">Hemat Storage smkype</span></div>';
+
+      var board = document.getElementById("kanbanBoard");
+      board.innerHTML = "";
+      PM_COLS.forEach(function(col, idx) {
+        var colBox = document.createElement("div");
+        colBox.className = "panel";
+        var colItems = pmTasks.filter(function(t) { return t.col === col; });
+        colBox.innerHTML = '<div class="flex-between" style="margin-bottom:10px;"><strong>' + col + '</strong><span class="badge">' + colItems.length + '</span></div>';
+        colItems.forEach(function(t) {
+          var card = document.createElement("div");
+          card.className = "card";
+          card.style.marginBottom = "8px";
+          var pCls = t.prio === "High" ? "b-err" : (t.prio === "Medium" ? "b-warn" : "b-ok");
+          card.innerHTML =
+            '<div style="font-size:13px;font-weight:600;">' + t.title + '</div>' +
+            '<div class="flex-between"><span class="badge ' + pCls + '">' + t.prio + '</span>' +
+            '<div style="display:flex;gap:4px;"><button class="btn mv-btn" style="padding:3px 7px;min-height:24px;">Geser</button>' +
+            '<button class="btn rm-btn" style="padding:3px 7px;min-height:24px;">X</button></div></div>';
+          card.querySelector(".mv-btn").addEventListener("click", function() {
+            t.col = PM_COLS[(idx + 1) % PM_COLS.length]; savePm(); renderPm();
+          });
+          card.querySelector(".rm-btn").addEventListener("click", function() {
+            pmTasks = pmTasks.filter(function(x) { return x.id !== t.id; }); savePm(); renderPm();
+          });
+          colBox.appendChild(card);
+        });
+        board.appendChild(colBox);
+      });
+    }
+    document.getElementById("pmAddBtn").addEventListener("click", function() {
+      var inp = document.getElementById("pmTaskTitle");
+      var v = inp.value.trim();
+      if (!v) return;
+      pmTasks.push({ id: Date.now(), title: v, col: "Backlog", prio: document.getElementById("pmTaskPrio").value });
+      inp.value = ""; savePm(); renderPm();
+    });
+    renderPm();
+
+    // 4. PORTFOLIO + AUDIT SMKYPE & 4 REFERENSI
+    document.getElementById("portKpiRow").innerHTML =
+      '<div class="card kpi"><strong>' + CATALOG.length + '</strong><span class="muted">WebApp Terindeks</span></div>' +
+      '<div class="card kpi"><strong>' + (SMKYPE.BeforeMB || 0) + ' -> ' + (SMKYPE.AfterMB || 0) + ' MB</strong><span class="muted">Kompresi smkype-webapp</span></div>' +
+      '<div class="card kpi"><strong>' + (SMKYPE.CompressedCnt || 0) + '</strong><span class="muted">Gambar Dioptimasi</span></div>' +
+      '<div class="card kpi"><strong>4 / 4</strong><span class="muted">Modul Referensi Aktif</span></div>';
+
+    var smBox = document.getElementById("smkypeBox");
+    var smHtml = '<div class="muted" style="margin-bottom:8px;">Backup: <strong>' + (SMKYPE.BackupPath || "-") + '</strong> | .env: <strong>' + (SMKYPE.TrackedEnv || "-") + '</strong></div>';
+    if (Array.isArray(SMKYPE.TopLargeFiles) && SMKYPE.TopLargeFiles.length > 0) {
+      smHtml += '<pre>' + SMKYPE.TopLargeFiles.map(function(f) { return f.SizeMB + ' MB | ' + f.RelPath; }).join('\n') + '</pre>';
+    } else {
+      smHtml += '<div class="muted">Folder smkype-webapp belum tersedia pada direktori lokal.</div>';
+    }
+    smBox.innerHTML = smHtml;
+
+    var refsBox = document.getElementById("refsBox");
+    REFS.forEach(function(r) {
+      var c = document.createElement("div");
+      c.className = "card";
+      c.innerHTML = '<div class="flex-between"><strong>' + r.Name + '</strong><span class="badge b-ok">HTTP ' + r.HttpCode + '</span></div>' +
+        '<div class="muted">' + r.Role + ' | ' + r.Metadata + '</div>' +
+        '<a href="' + r.Url + '" target="_blank" rel="noopener" style="color:var(--accent);font-size:12px;">' + r.Url + '</a>';
+      refsBox.appendChild(c);
+    });
+
+    // 5. MULTI-DEVICE & SPLIT PREVIEWER
+    var vpState = { w: 390, h: 844, lbl: "iOS Mobile (390x844)", split: false };
+    var b1 = document.getElementById("bezelPrimary");
+    var b2 = document.getElementById("bezelSecondary");
+    var f1 = document.getElementById("framePrimary");
+    var f2 = document.getElementById("frameSecondary");
+
+    function applyVp(w, h, lbl) {
+      vpState.w = w; vpState.h = h; vpState.lbl = lbl;
+      b1.style.width = w + "px"; b1.style.height = h + "px";
+      document.getElementById("devVpLabel").textContent = "Device Aktif: " + lbl + " [" + w + "x" + h + "]";
+    }
+    document.querySelectorAll("#tab-devices .btn[data-w]").forEach(function(b) {
+      b.addEventListener("click", function() {
+        document.querySelectorAll("#tab-devices .btn[data-w]").forEach(function(x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        applyVp(parseInt(b.getAttribute("data-w"), 10), parseInt(b.getAttribute("data-h"), 10), b.getAttribute("data-lbl"));
+      });
+    });
+    document.getElementById("rotBtn").addEventListener("click", function() { applyVp(vpState.h, vpState.w, "Rotated"); });
+    document.getElementById("splitBtn").addEventListener("click", function(ev) {
+      vpState.split = !vpState.split;
+      b2.style.display = vpState.split ? "block" : "none";
+      ev.target.classList.toggle("active", vpState.split);
+    });
+    document.getElementById("devLoadBtn").addEventListener("click", function() {
+      var u = document.getElementById("devUrlInput").value.trim();
+      f1.src = u; f2.src = u;
+    });
+    document.getElementById("devExtBtn").addEventListener("click", function() {
+      window.open(document.getElementById("devUrlInput").value.trim(), "_blank", "noopener");
+    });
+
+    function renderDevList() {
+      var q = document.getElementById("devSearch").value.toLowerCase();
+      var box = document.getElementById("devRepoList");
+      box.innerHTML = "";
+      var items = CATALOG.filter(function(it) {
+        return ((it.NamaBersih || "") + " " + (it.AkunGitHub || "") + " " + (it.KlasterMK || "")).toLowerCase().indexOf(q) !== -1;
+      });
+      document.getElementById("devCount").textContent = items.length;
+      items.forEach(function(it) {
+        var btn = document.createElement("button");
+        btn.className = "app-row";
+        btn.innerHTML = '<div class="flex-between"><strong>' + it.NamaBersih + '</strong><span class="badge">' + it.Visibilitas + '</span></div>' +
+          '<div class="muted">' + it.AkunGitHub + ' | ' + it.Bahasa + '</div>';
+        btn.addEventListener("click", function() {
+          openInDeviceEmulator(it.LiveUrl, it.NamaBersih);
+        });
+        box.appendChild(btn);
+      });
+    }
+    document.getElementById("devSearch").addEventListener("input", renderDevList);
+    renderDevList();
+  </script>
+</body>
+</html>

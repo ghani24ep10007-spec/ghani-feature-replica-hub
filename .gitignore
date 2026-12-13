@@ -1,0 +1,15 @@
+# Guardrail Keamanan & Kebersihan Repo - 24EP10007
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.sqlite
+*.db
+*.lnk
+*.log
+.vercel/
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
